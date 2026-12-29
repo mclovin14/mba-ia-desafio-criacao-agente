@@ -8,14 +8,15 @@ from google.adk.agents import LlmAgent
 from google.adk.apps import App, ResumabilityConfig
 from google.adk.tools.agent_tool import AgentTool
 
+from aurora.agents.modelo import MODELO
 from aurora.agents.regulamento_agent import regulamento_agent
 from aurora.agents.reservas_agent import reservas_agent
 from aurora.agents.visitantes_agent import visitantes_agent
-from aurora.config import APP_NAME, GEMINI_MODEL
+from aurora.config import APP_NAME
 
 root_agent = LlmAgent(
     name="agente_aurora",
-    model=GEMINI_MODEL,
+    model=MODELO,
     description="Assistente virtual principal do Residencial Aurora.",
     instruction=(
         "Você é o assistente virtual principal do Residencial Aurora. "

@@ -2,7 +2,7 @@
 
 from google.adk.agents import LlmAgent
 
-from aurora.config import GEMINI_MODEL
+from aurora.agents.modelo import MODELO
 from aurora.tools.reservas_tools import (
     cancelar_reserva,
     listar_areas_comuns,
@@ -13,7 +13,7 @@ from aurora.tools.reservas_tools import (
 
 reservas_agent = LlmAgent(
     name="agente_reservas",
-    model=GEMINI_MODEL,
+    model=MODELO,
     description=(
         "Especialista em áreas comuns e reservas do apartamento da sessão: "
         "listar áreas e taxas, verificar disponibilidade, listar reservas, "
@@ -50,6 +50,11 @@ reservas_agent = LlmAgent(
         "- Quando a ferramenta retornar `status == 'aguardando_confirmacao'`, "
         "informe brevemente que a solicitação aguarda confirmação pelo aplicativo/"
         "sistema.\n"
+        "- Quando a ferramenta retornar `status == 'reservado'`, a reserva JÁ ESTÁ "
+        "CONFIRMADA e gravada: informe o código e NUNCA diga que aguarda "
+        "confirmação. Um resultado `aguardando_confirmacao` anterior no histórico "
+        "para o mesmo pedido fica superado. Toda reserva retornada por "
+        "`listar_minhas_reservas` também está confirmada.\n"
         "- Nunca invente códigos, reservas ou disponibilidades.\n\n"
         "ENCAMINHAMENTO:\n"
         "- Se a solicitação envolver visitantes, transfira para `agente_visitantes`.\n"

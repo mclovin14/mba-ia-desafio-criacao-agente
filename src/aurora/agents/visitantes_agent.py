@@ -2,7 +2,7 @@
 
 from google.adk.agents import LlmAgent
 
-from aurora.config import GEMINI_MODEL
+from aurora.agents.modelo import MODELO
 from aurora.tools.visitantes_tools import (
     autorizar_visitante,
     listar_meus_visitantes,
@@ -10,7 +10,7 @@ from aurora.tools.visitantes_tools import (
 
 visitantes_agent = LlmAgent(
     name="agente_visitantes",
-    model=GEMINI_MODEL,
+    model=MODELO,
     description=(
         "Especialista em controle de visitantes do apartamento da sessão: "
         "listar visitantes autorizados e autorizar entrada de novos visitantes."
@@ -37,6 +37,8 @@ visitantes_agent = LlmAgent(
         "- Quando a ferramenta retornar `status == 'aguardando_confirmacao'`, "
         "informe brevemente que a autorização aguarda confirmação pelo aplicativo/"
         "sistema.\n"
+        "- Quando a ferramenta retornar `status == 'autorizado'`, a autorização JÁ "
+        "ESTÁ CONFIRMADA e gravada: nunca diga que aguarda confirmação.\n"
         "- Nunca invente autorizações ou nomes de visitantes.\n\n"
         "ENCAMINHAMENTO:\n"
         "- Se o morador pedir reservas/áreas comuns, transfira para "

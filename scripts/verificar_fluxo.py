@@ -128,7 +128,7 @@ def _auditoria_repositorio() -> None:
 
 
 def main() -> None:
-    timeout = httpx.Timeout(60.0)
+    timeout = httpx.Timeout(300.0)
     with httpx.Client(timeout=timeout) as client:
         # Passo 1: estado inicial
         r = client.get(f"{BASE_URL}/apartamentos/101/reservas")

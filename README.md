@@ -278,14 +278,14 @@ Copie o arquivo de exemplo e preencha sua chave:
 cp .env.example .env
 ```
 
-> **Nota sobre chave Free Tier (rate limit):** os testes foram executados com uma chave **gratuita (Free Tier)** do Google AI Studio, que possui limite de requisições por minuto (ex.: `15 RPM` no `gemini-3.5-flash-lite` / cotas variáveis por modelo). Ao disparar vários passos em sequência muito rápida, a API do Google pode retornar `429 RESOURCE_EXHAUSTED`. Caso isso aconteça, aguarde a janela indicada na mensagem de erro (cerca de 1 minuto) ou adicione um pequeno intervalo entre as chamadas (ou utilize `GEMINI_MODEL` com um modelo de cota maior no seu projeto).
+> Este projeto foi feito com chave gratuita do Google AI Studio. Veja [Uso de modelo gratuito](#uso-de-modelo-gratuito).
 
 Variáveis disponíveis:
 
 | Variável | Obrigatória | Padrão | Descrição |
 |---|---|---|---|
 | `GOOGLE_API_KEY` | Sim | — | Chave da API Gemini (Google AI Studio) |
-| `GEMINI_MODEL` | Não | `gemini-2.5-flash` | Modelo Gemini usado pelos agentes |
+| `GEMINI_MODEL` | Não | `gemini-3.5-flash-lite` | Modelo Gemini usado pelos agentes |
 | `DATA_DIR` | Não | `./dados` | Diretório dos dados iniciais imutáveis |
 | `STORAGE_DIR` | Não | `./storage` | Diretório dos arquivos SQLite |
 | `DB_PATH` | Não | `./storage/condominio.db` | Caminho do banco de domínio |
@@ -350,3 +350,28 @@ uv run pytest -v
 # Fluxo completo do avaliador (requer GOOGLE_API_KEY no .env e API rodando)
 uv run python scripts/verificar_fluxo.py
 ```
+
+---
+
+## Uso de modelo gratuito
+
+Este projeto foi desenvolvido e testado **somente com o Free Tier do Google AI Studio**, porque não havia orçamento para um plano pago. O modelo padrão é o `gemini-3.5-flash-lite`.
+
+O Free Tier limita as requisições por minuto (nos testes, `15 RPM` nesse modelo), e uma única mensagem do morador pode gastar várias chamadas. Quando o limite estoura, a API do Google responde `429 RESOURCE_EXHAUSTED`.
+
+Para a API não devolver erro nesse caso, todos os agentes usam o modelo definido em `src/aurora/agents/modelo.py`, que espera e tenta de novo:
+
+```python
+RETRY = types.HttpRetryOptions(
+    attempts=6,
+    initial_delay=5.0,
+    max_delay=30.0,
+    exp_base=2.0,
+)
+```
+
+Na prática:
+
+- uma resposta pode demorar mais de um minuto quando a cota do minuto acabou, então use um cliente com timeout de pelo menos 3 minutos;
+- só a chamada ao modelo é repetida, então nenhuma reserva ou autorização é gravada duas vezes;
+- se a cota **diária** acabar, a espera não resolve: use outra chave ou outro modelo em `GEMINI_MODEL`.

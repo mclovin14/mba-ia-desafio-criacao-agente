@@ -154,6 +154,7 @@ def reservar_area(area: str, data: str, tool_context: ToolContext) -> dict[str, 
     return {
         "ok": True,
         "status": "reservado",
+        "mensagem": "Reserva confirmada e gravada. Não há confirmação pendente.",
         "codigo": codigo,
         "area": area_id,
         "area_nome": area_nome,

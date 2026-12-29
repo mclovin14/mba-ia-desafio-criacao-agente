@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(BASE_DIR / ".env")
 
 APP_NAME = "residencial_aurora"
-GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
+GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite").strip()
 DATA_DIR = Path(os.getenv("DATA_DIR") or (BASE_DIR / "dados")).resolve()
 STORAGE_DIR = Path(os.getenv("STORAGE_DIR") or (BASE_DIR / "storage")).resolve()
 CONDOMINIO_DB_PATH = Path(

@@ -2,7 +2,7 @@
 
 from google.adk.agents import LlmAgent
 
-from aurora.config import GEMINI_MODEL
+from aurora.agents.modelo import MODELO
 from aurora.tools.regulamento_tools import (
     buscar_artigos_regulamento,
     ler_capitulo_regulamento,
@@ -11,7 +11,7 @@ from aurora.tools.regulamento_tools import (
 
 regulamento_agent = LlmAgent(
     name="agente_regulamento",
-    model=GEMINI_MODEL,
+    model=MODELO,
     description=(
         "Especialista que consulta o regulamento interno do Residencial Aurora "
         "sob demanda para responder dúvidas sobre regras, horários e normas do "
