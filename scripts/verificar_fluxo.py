@@ -98,9 +98,16 @@ def _auditoria_repositorio() -> None:
             _chave, valor = linha.split("=", 1)
             _exigir(valor == "", f".env.example contém valor preenchido em {_chave}")
 
-    # dados/ idêntico ao repositório base
+    # dados/ idêntico ao repositório base (upstream/main quando o remote existe)
+    tem_upstream = subprocess.run(
+        ["git", "rev-parse", "--verify", "-q", "upstream/main"],
+        cwd=raiz,
+        capture_output=True,
+        check=False,
+    ).returncode == 0
+    base = ["upstream/main"] if tem_upstream else []
     diff_dados = subprocess.run(
-        ["git", "diff", "dados/"],
+        ["git", "diff", *base, "--", "dados/"],
         cwd=raiz,
         capture_output=True,
         text=True,

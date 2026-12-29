@@ -293,6 +293,19 @@ Variáveis disponíveis:
 | `API_HOST` | Não | `0.0.0.0` | Host de bind da API |
 | `API_PORT` | Não | `8000` | Porta da API |
 
+#### Decisão de design: o modelo vem do `.env`
+
+Nenhum agente tem o nome do modelo no código. Os quatro agentes usam o mesmo objeto `MODELO` (`src/aurora/agents/modelo.py`), que lê `GEMINI_MODEL` de `src/aurora/config.py`:
+
+```python
+GEMINI_MODEL_PADRAO = "gemini-3.5-flash-lite"
+GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "").strip() or GEMINI_MODEL_PADRAO
+```
+
+- **Trocar de modelo não exige mudar código.** Basta preencher `GEMINI_MODEL` no `.env`, por exemplo quando a cota do modelo padrão acabar ou houver um modelo mais novo.
+- **O `.env.example` traz `GEMINI_MODEL` sem valor**, porque o enunciado pede que ele liste os nomes das variáveis sem valores.
+- **O padrão existe para a API subir com o `.env` copiado do exemplo**, preenchendo só a `GOOGLE_API_KEY`. Ele fica num único ponto do código (`GEMINI_MODEL_PADRAO`), e variável vazia ou ausente cai nele.
+
 ### Instalação
 
 ```bash
@@ -301,7 +314,7 @@ uv sync
 
 ### Restaurar dados iniciais
 
-Volta `storage/condominio.db` ao estado exato de `dados/` e limpa `storage/sessoes.db`:
+Volta `storage/condominio.db` ao estado exato de `dados/` e limpa `storage/sessoes.db`. Rode com a API parada, porque o comando apaga e recria os arquivos SQLite que ela usa:
 
 ```bash
 uv run restaurar-dados

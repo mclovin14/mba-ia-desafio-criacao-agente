@@ -9,7 +9,10 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(BASE_DIR / ".env")
 
 APP_NAME = "residencial_aurora"
-GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite").strip()
+# O modelo vem do .env (GEMINI_MODEL). Este é o único ponto do código com um nome
+# de modelo: o fallback usado quando a variável fica vazia, como no .env.example.
+GEMINI_MODEL_PADRAO = "gemini-3.5-flash-lite"
+GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "").strip() or GEMINI_MODEL_PADRAO
 DATA_DIR = Path(os.getenv("DATA_DIR") or (BASE_DIR / "dados")).resolve()
 STORAGE_DIR = Path(os.getenv("STORAGE_DIR") or (BASE_DIR / "storage")).resolve()
 CONDOMINIO_DB_PATH = Path(
